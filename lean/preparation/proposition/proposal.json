@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $n\\ge 1$. In $\\Delta_{n,d}$ each effect is a positive semidefinite complex $d\\times d$ matrix and the effects sum to the identity $I_d$.",
+      "id": "povm-domain",
+      "lean_fragment": "def RicoZyczkowskiNonlinearMonotone.IsPOVM {n d : ℕ}\n    (P : Fin n → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ i, (P i).PosSemidef) ∧ ∑ i, P i = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix in $\\mathcal B_{n,d}$ has $n\\times n$ blocks of size $d\\times d$. Each block is positive semidefinite and each block row and column sums to $I_d$.",
+      "id": "blockwise-bistochastic",
+      "lean_fragment": "def RicoZyczkowskiNonlinearMonotone.BlockBistoch {n d : ℕ}\n    (B : Fin n → Fin n → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  2 ≤ d ∧ (∀ i j, (B i j).PosSemidef) ∧\n  (∀ i, ∑ j, B i j = 1) ∧ (∀ j, ∑ i, B i j = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product $Q=B\\ast P$ is defined componentwise by\n\n$$Q_i=\\sum_{j=1}^n \\sqrt{P_j}\\,B_{ij}\\,\\sqrt{P_j}.$$\n\nHere $\\sqrt{P_j}$ is the positive semidefinite square root",
+      "id": "principal-square-root-product",
+      "lean_fragment": "def RicoZyczkowskiNonlinearMonotone.IsBlockProduct {n d : ℕ}\n    (B : Fin n → Fin n → Matrix (Fin d) (Fin d) ℂ)\n    (P Q : Fin n → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ i, Q i = ∑ j, CFC.sqrt (P j) * B i j * CFC.sqrt (P j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every permutation $\\sigma$ of the outcomes of $Q$, does there exist a permutation $\\pi$ of the outcomes of $P$ such that the following inequality holds for every integer $1\\le k\\le n$?",
+      "id": "ordering-and-prefix-length",
+      "lean_fragment": "    ∀ σ : Equiv.Perm (Fin n), ∃ π : Equiv.Perm (Fin n),\n      ∀ k : ℕ, 1 ≤ k → k ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left\\|\\sum_{i=1}^{k}\\left(P_{\\pi(i)}-\\frac{I_d}{n}\\right)\\right\\|_2\n\\ge\n\\left\\|\\sum_{i=1}^{k}\\left(Q_{\\sigma(i)}-\\frac{I_d}{n}\\right)\\right\\|_2.\n$$",
+      "id": "centered-prefix-inequality",
+      "lean_fragment": "        RicoZyczkowskiNonlinearMonotone.hs\n          (∑ i with i.val < k, (P (π i) - (1 / n : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ))) ≥\n        RicoZyczkowskiNonlinearMonotone.hs\n          (∑ i with i.val < k, (Q (σ i) - (1 / n : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\|A\\|_2=\\sqrt{\\operatorname{tr}(A^\\dagger A)}$ is the Hilbert–Schmidt norm.",
+      "id": "hilbert-schmidt-norm",
+      "lean_fragment": "noncomputable def RicoZyczkowskiNonlinearMonotone.hs {d : ℕ}\n    (A : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  Real.sqrt (Complex.re (Matrix.trace (Aᴴ * A)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b477e752aa1cc4651c64f1e86da138020dc88f9",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the dimensions, principal-root block product and ordering quantifiers. It makes a constructive disproof testable against precisely the conjectured inequality.",
+      "credit": "Albert Rico and Karol Życzkowski formulated Appendix C.1, Conjecture 1 and proved the two-effect case in Appendix C.2. The pinned TrureTuring declaration supplies a separate formal disproof of the general conjecture.",
+      "motivation": "The authors test a state-independent nonlinear comparison of quantum measurements beyond the sortable case by measuring every reordered prefix from the uniform measurement.",
+      "statement": "Let $P,Q\\in\\Delta_{n,d}$ be two quantum measurements with $n$ outcomes in dimension $d\\ge 2$. Suppose there is a blockwise bistochastic matrix $B\\in\\mathcal B_{n,d}$ such that $Q=B\\ast P$. For every permutation $\\sigma$ of the outcomes of $Q$, does there exist a permutation $\\pi$ of the outcomes of $P$ such that the following inequality holds for every integer $1\\le k\\le n$?\n\n$$\n\\left\\|\\sum_{i=1}^{k}\\left(P_{\\pi(i)}-\\frac{I_d}{n}\\right)\\right\\|_2\n\\ge\n\\left\\|\\sum_{i=1}^{k}\\left(Q_{\\sigma(i)}-\\frac{I_d}{n}\\right)\\right\\|_2.\n$$",
+      "title": "Rico–Życzkowski Conjecture 1 on nonlinear majorization of quantum measurements"
+    },
+    "zh": {
+      "contribution": "形式化固定矩阵维数、主平方根夹乘及排列量词的顺序，使一般猜想的否证能够对照完整命题接受验证。",
+      "credit": "Albert Rico 和 Karol Życzkowski 在附录 C.1 提出猜想 1，并在附录 C.2 给出两效应情形的证明。固定的 TrureTuring 声明提供一般猜想的形式化否证。",
+      "motivation": "作者希望在可排序测量之外建立不依赖量子态的非线性比较，因此用中心化前缀和的希尔伯特–施密特范数考察分块双随机动力学。",
+      "statement": "设 $P,Q\\in\\Delta_{n,d}$ 是维数 $d\\ge 2$、各有 $n$ 个结果的两个量子测量。假设存在分块双随机矩阵 $B\\in\\mathcal B_{n,d}$ 使 $Q=B\\ast P$。对 $Q$ 的每一种结果排列 $\\sigma$，是否总能找到 $P$ 的一种结果排列 $\\pi$，使下式对每个整数 $1\\le k\\le n$ 同时成立？\n\n$$\n\\left\\|\\sum_{i=1}^{k}\\left(P_{\\pi(i)}-\\frac{I_d}{n}\\right)\\right\\|_2\n\\ge\n\\left\\|\\sum_{i=1}^{k}\\left(Q_{\\sigma(i)}-\\frac{I_d}{n}\\right)\\right\\|_2.\n$$",
+      "title": "Rico–Życzkowski 关于量子测量非线性优序的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221436-C6FB-RicoZyczkowskiNonlinearMajorizationMonotone",
+  "review_scope": {
+    "boundary_cases": "When n = 0 the POVM hypothesis is impossible in the allowed dimension and the k bounds are incompatible. At n = 1 and at k = n the prefix sums vanish. The documented n = 2 case is a special case of this target.",
+    "correspondence": {
+      "conclusion": "For every Q ordering a single P ordering simultaneously dominates the centered Q prefixes in Hilbert–Schmidt norm for k from 1 through n.",
+      "correspondence": "The conclusion is independent of the witness B. Universal implication over B is equivalent to an implication from the existence of a witness. The Lean finite-index filter counts exactly the specified prefix and the comparison has the same direction.",
+      "definitions": "Definition 1 gives the two POVMs, Eq. (10) their uniform center, Definition 3 and Eq. (20) their product relation, and Definition 5 with Eq. (36) the blockwise bistochastic condition. Page 28 defines the Hilbert–Schmidt norm explicitly.",
+      "hypotheses": "P and Q are POVMs of the same finite size, B is blockwise bistochastic with d ≥ 2 and Q is the principal-root blockwise product B ∗ P. All of these conditions occur in the frozen target.",
+      "reviewer": "site-review-EiBxv8Qhd8bXVaEXnuyVMyr8qZvWj6MNSfVYM9JWBoI",
+      "scope": "The target formalizes the affirmative proposition of Conjecture 1 across all admitted dimensions and outcome counts. Appendix C.2 supplies the two-effect result, and the pinned TrureTuring declaration refutes the full proposition.",
+      "source_statement": "Rico and Życzkowski, arXiv:2308.05835v2, Appendix C.1, Conjecture 1 and Eq. (C.1), page 28."
+    },
+    "dependencies": "The frozen Target imports Mathlib. Its needed predicates, product and norm are explicit. The separately pinned upstream declaration supplies the proof of the negation through the candidate wrapper.",
+    "domains": "Outcome and matrix dimensions are natural numbers. The tuple and block index sets are Fin n and the matrix indices are Fin d. The hypotheses require d ≥ 2 and rule out empty POVMs.",
+    "nonvacuity": "The uniform POVM and the block identity matrix realize the hypotheses for each positive n and d ≥ 2. The prefix inequality is substantive on nonuniform admissible tuples.",
+    "preparer": "site-publication-1b477e752aa1cc4651c64f1e86da138020dc88f9",
+    "reviewer": "site-review-EiBxv8Qhd8bXVaEXnuyVMyr8qZvWj6MNSfVYM9JWBoI",
+    "source_sha256": "d76340950e55a201acc1a6d2142edcc63b3df9116ec71bf91a027c4c52482b3e",
+    "target_digest": "8d36e01adab019033374d57006059f17752be20d13a99d481b9213aecc02af1c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Albert Rico",
+      "Karol Życzkowski"
+    ],
+    "locator": "Appendix C.1, Conjecture 1, Eq. (C.1), printed and PDF p. 28.",
+    "path": "README.md",
+    "prior_credit": "Rico and Życzkowski pose the conjecture and report numerical evidence in Appendix C.1. They prove the case of two effects in arbitrary dimension in Appendix C.2, Lemma 2.",
+    "revision": "1b477e752aa1cc4651c64f1e86da138020dc88f9",
+    "sha256": "d76340950e55a201acc1a6d2142edcc63b3df9116ec71bf91a027c4c52482b3e"
+  },
+  "source_digest": "d76340950e55a201acc1a6d2142edcc63b3df9116ec71bf91a027c4c52482b3e",
+  "sources": {
+    "README.md": {
+      "sha256": "d76340950e55a201acc1a6d2142edcc63b3df9116ec71bf91a027c4c52482b3e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix.Norms.L2Operator\nopen Matrix\n\n/-- A blockwise probability vector as in Definition 1. -/\ndef RicoZyczkowskiNonlinearMonotone.IsPOVM {n d : ℕ}\n    (P : Fin n → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ i, (P i).PosSemidef) ∧ ∑ i, P i = 1\n\n/-- Blockwise bistochasticity as in Definition 5. -/\ndef RicoZyczkowskiNonlinearMonotone.BlockBistoch {n d : ℕ}\n    (B : Fin n → Fin n → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  2 ≤ d ∧ (∀ i j, (B i j).PosSemidef) ∧\n  (∀ i, ∑ j, B i j = 1) ∧ (∀ j, ∑ i, B i j = 1)\n\n/-- The blockwise product of Definition 3 and Eq. (20). -/\ndef RicoZyczkowskiNonlinearMonotone.IsBlockProduct {n d : ℕ}\n    (B : Fin n → Fin n → Matrix (Fin d) (Fin d) ℂ)\n    (P Q : Fin n → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ i, Q i = ∑ j, CFC.sqrt (P j) * B i j * CFC.sqrt (P j)\n\n/-- The Hilbert–Schmidt norm used in Eq. (C.1). -/\nnoncomputable def RicoZyczkowskiNonlinearMonotone.hs {d : ℕ}\n    (A : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  Real.sqrt (Complex.re (Matrix.trace (Aᴴ * A)))\n\n/-- Conjecture 1 of arXiv:2308.05835v2, Appendix C.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n d : ℕ) (P Q : Fin n → Matrix (Fin d) (Fin d) ℂ)\n    (B : Fin n → Fin n → Matrix (Fin d) (Fin d) ℂ),\n    RicoZyczkowskiNonlinearMonotone.IsPOVM P →\n    RicoZyczkowskiNonlinearMonotone.IsPOVM Q →\n    RicoZyczkowskiNonlinearMonotone.BlockBistoch B →\n    RicoZyczkowskiNonlinearMonotone.IsBlockProduct B P Q →\n    ∀ σ : Equiv.Perm (Fin n), ∃ π : Equiv.Perm (Fin n),\n      ∀ k : ℕ, 1 ≤ k → k ≤ n →\n        RicoZyczkowskiNonlinearMonotone.hs\n          (∑ i with i.val < k, (P (π i) - (1 / n : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ))) ≥\n        RicoZyczkowskiNonlinearMonotone.hs\n          (∑ i with i.val < k, (Q (σ i) - (1 / n : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ)))\n",
+    "state": "preparing",
+    "target_digest": "8d36e01adab019033374d57006059f17752be20d13a99d481b9213aecc02af1c"
+  },
+  "target_id": "proposition"
+}
