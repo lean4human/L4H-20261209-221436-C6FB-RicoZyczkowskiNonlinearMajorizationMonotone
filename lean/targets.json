@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221436-C6FB-RicoZyczkowskiNonlinearMajorizationMonotone",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P,Q\\in\\Delta_{n,d}$ be two quantum measurements with $n$ outcomes in dimension $d\\ge 2$. Suppose there is a blockwise bistochastic matrix $B\\in\\mathcal B_{n,d}$ such that $Q=B\\ast P$. For every permutation $\\sigma$ of the outcomes of $Q$, does there exist a permutation $\\pi$ of the outcomes of $P$ such that the following inequality holds for every integer $1\\le k\\le n$?\n\n$$\n\\left\\|\\sum_{i=1}^{k}\\left(P_{\\pi(i)}-\\frac{I_d}{n}\\right)\\right\\|_2\n\\ge\n\\left\\|\\sum_{i=1}^{k}\\left(Q_{\\sigma(i)}-\\frac{I_d}{n}\\right)\\right\\|_2.\n$$",
+          "title": "Rico–Życzkowski Conjecture 1 on nonlinear majorization of quantum measurements",
+          "value": "This asks whether distances from the uniform measurement, measured by the Hilbert–Schmidt norm of centered prefix sums, can serve as state-independent measures of nonlinear majorization under blockwise bistochastic dynamics, including for POVMs whose effects cannot be ordered in the Löwner order."
+        },
+        "zh": {
+          "statement": "设 $P,Q\\in\\Delta_{n,d}$ 是维数 $d\\ge 2$、各有 $n$ 个结果的两个量子测量。假设存在分块双随机矩阵 $B\\in\\mathcal B_{n,d}$ 使 $Q=B\\ast P$。对 $Q$ 的每一种结果排列 $\\sigma$，是否总能找到 $P$ 的一种结果排列 $\\pi$，使下式对每个整数 $1\\le k\\le n$ 同时成立？\n\n$$\n\\left\\|\\sum_{i=1}^{k}\\left(P_{\\pi(i)}-\\frac{I_d}{n}\\right)\\right\\|_2\n\\ge\n\\left\\|\\sum_{i=1}^{k}\\left(Q_{\\sigma(i)}-\\frac{I_d}{n}\\right)\\right\\|_2.\n$$",
+          "title": "Rico–Życzkowski 关于量子测量非线性优序的猜想 1",
+          "value": "这个猜想考察在分块双随机动力学下，中心化前缀和的希尔伯特–施密特范数能否刻画不依赖量子态的非线性优序，包括效应无法按勒夫纳序排列的测量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Albert Rico",
+          "Karol Życzkowski"
+        ],
+        "locator": "Appendix C.1, Conjecture 1, Eq. (C.1), printed and PDF p. 28.",
+        "path": "README.md",
+        "prior_credit": "Rico and Życzkowski pose the conjecture and report numerical evidence in Appendix C.1. They prove the case of two effects in arbitrary dimension in Appendix C.2, Lemma 2.",
+        "revision": "1b477e752aa1cc4651c64f1e86da138020dc88f9",
+        "sha256": "d76340950e55a201acc1a6d2142edcc63b3df9116ec71bf91a027c4c52482b3e"
+      },
+      "state": "preparing",
+      "target_digest": "8d36e01adab019033374d57006059f17752be20d13a99d481b9213aecc02af1c"
+    }
+  }
 }
