@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For d ≥ 2 the identity matrix is nonzero, so an empty POVM cannot satisfy the sum condition. When n = 1 its only effect must be the identity.",
+      "clause": "povm-domain",
+      "conclusion": "The two identity-sum hypotheses give zero centered total sums at k = n. Shorter prefixes retain a substantive inequality.",
+      "definitions": "Definition 1 and Eq. (5) specify a tuple of complex Hermitian positive semidefinite matrices. Mathlib PosSemidef already includes Hermitian symmetry.",
+      "dependencies": "Mathlib supplies the complex matrix order, the identity matrix and finite sums. The frozen IsPOVM definition exhibits positivity and normalization explicitly.",
+      "hypotheses": "The target requires IsPOVM of both P and Q on the same Fin n and Fin d. BlockBistoch supplies the independent dimension restriction d ≥ 2.",
+      "nonvacuity": "For any positive n and d ≥ 2 the uniform tuple with each effect I_d/n is a POVM, and it may serve as both input and output for identity dynamics.",
+      "quantifiers": "For every outcome i of each of P and Q, IsPOVM tests positive semidefiniteness. Each tuple has a single identity-sum condition.",
+      "scope_and_credit": "The POVM definition and the uniform point are from Rico and Życzkowski, Definition 1 and Eqs. (5) and (10), pages 4–5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one is outside Definition 5. With a single outcome the one block is forced to be the identity by either sum condition.",
+      "clause": "blockwise-bistochastic",
+      "conclusion": "The two identity resolutions define which transformations enter the implication whose conclusion is the comparison in Eq. (C.1).",
+      "definitions": "The array Fin n → Fin n → Matrix (Fin d) (Fin d) ℂ represents an n by n array of d by d complex blocks as in Definition 5.",
+      "dependencies": "BlockBistoch uses the Mathlib positivity predicate and finite sums of blocks. Every property of the array is written in the frozen target.",
+      "hypotheses": "BlockBistoch bundles d ≥ 2, positive semidefiniteness of every block and both identity resolutions. The target invokes the entire conjunction.",
+      "nonvacuity": "The identity block array with I_d on the diagonal and zero elsewhere satisfies positivity and both sums for every positive n and d ≥ 2.",
+      "quantifiers": "Every pair of block indices i,j is tested for positivity. The sum over columns is required for every row, and the sum over rows for every column.",
+      "scope_and_credit": "The blockwise conditions come from Rico and Życzkowski, Definition 5 and Eq. (36), page 12. The dimension qualifier is part of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular inputs and zero effects have a well-defined positive semidefinite square root. With one outcome the product of the three identity factors is the identity.",
+      "clause": "principal-square-root-product",
+      "conclusion": "The component equations identify the Q whose reordered prefixes appear on the right of Eq. (C.1). The comparison is asserted for each admissible transform.",
+      "definitions": "Definition 3 and Eq. (20) fix the multiplication order as sqrt(P_j) B_ij sqrt(P_j). Under positivity, CFC.sqrt gives the principal positive semidefinite square root.",
+      "dependencies": "The frozen definition uses Mathlib CFC.sqrt, matrix multiplication and a finite sum. The product convention is fixed by the two appearances of P_j under a square root.",
+      "hypotheses": "The target assumes IsPOVM P as well as IsBlockProduct B P Q, so the positive semidefinite principal root is applicable to each input effect.",
+      "nonvacuity": "For the diagonal identity block array the only nonzero summand for output i is the product of two copies of sqrt(P_i), yielding P_i.",
+      "quantifiers": "For every output i the displayed equality sums over all input indices j. The same B is used for every output effect.",
+      "scope_and_credit": "The product comes from Rico and Życzkowski, Definition 3 and Eq. (20), page 8. Conjecture 1 uses the operation written as ∗.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 there is exactly one ordering and one prefix. The prefix filter at k = n includes every index for any allowed positive n.",
+      "clause": "ordering-and-prefix-length",
+      "conclusion": "For each output ordering one input ordering must satisfy every required prefix comparison simultaneously, with input on the greater-or-equal side.",
+      "definitions": "Equiv.Perm (Fin n) is a bijection of the outcome index set. Paper positions numbered 1 through n correspond to Fin n values 0 through n − 1.",
+      "dependencies": "The frozen target uses Mathlib Equiv.Perm for bijections, and natural numbers with lower and upper guards to express the permitted integer lengths.",
+      "hypotheses": "The permutations occur after the two POVM conditions, blockwise bistochasticity and the product equality. Both tuples use the same outcome count.",
+      "nonvacuity": "The identity permutation exists at every positive size. The full claim also covers identity dynamics for arbitrary P, where choosing π equal to σ gives equality.",
+      "quantifiers": "The prefix comparison has order ∀ σ on Q, ∃ π on P, ∀ k in the inclusive range 1 through n. The chosen π is shared by all k.",
+      "scope_and_credit": "The ordering and length obligations are the full quantifiers in Rico and Życzkowski, Appendix C.1, Conjecture 1, page 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = n both centered sums vanish by normalization. At k = 1 the comparison measures the distance of the first effect to the uniform effect.",
+      "clause": "centered-prefix-inequality",
+      "conclusion": "The Hilbert–Schmidt norm of the centered input prefix is greater than or equal to that of the centered output prefix, matching the direction of Eq. (C.1).",
+      "definitions": "The paper’s center is I_d/n per effect, as in Eq. (10). The filter i.val < k gives exactly the zero-based first k positions used in both sums.",
+      "dependencies": "Lean subtracts the complex scalar 1/n times the d-dimensional identity inside each finite sum, and applies the explicitly defined hs to the result.",
+      "hypotheses": "The shared outcome count is positive for every admissible POVM instance and the two effect sums equal I_d. The same center is used in both tuples.",
+      "nonvacuity": "At n = 2 the POVM (I_d, 0) has a nonzero first centered prefix and is admissible with identity block dynamics.",
+      "quantifiers": "For each allowed k both sums run over the first k positions of their chosen orderings. The same π and σ apply across the entire range.",
+      "scope_and_credit": "The complete prefix comparison is Rico and Życzkowski’s Eq. (C.1). Eq. (10) fixes its identity scaling and their Lemma 2 treats two effects.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero prefix has norm zero and singular matrices have the same trace-based norm formula. The square root is defined throughout its required range.",
+      "clause": "hilbert-schmidt-norm",
+      "conclusion": "Both sides of the inequality are real Hilbert–Schmidt norms, computed by applying the real square root after taking the trace.",
+      "definitions": "The trace of Aᴴ A equals the sum of squared absolute values of A’s entries. It is real and nonnegative, so taking Complex.re preserves the paper’s norm.",
+      "dependencies": "Mathlib supplies the conjugate transpose, matrix multiplication, trace, the real part of a complex number and the real square root.",
+      "hypotheses": "The norm is defined on all complex matrices of the fixed size, which includes the Hermitian differences and sums appearing in the target.",
+      "nonvacuity": "The identity matrix has norm sqrt(d), which is positive in the stated dimension. In particular, the norm distinguishes a nonzero centered prefix from zero.",
+      "quantifiers": "The norm definition applies to any complex d by d matrix and is used for both prefixes at every allowed length.",
+      "scope_and_credit": "The formula is the explicit definition of the 2-norm immediately following Eq. (C.1), on page 28 of Rico and Życzkowski’s paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed2428b7fc708a009009efcadee1a012a113b3533017d6b274ac680514548ce3",
+  "repository": "lean4human/L4H-20261209-221436-C6FB-RicoZyczkowskiNonlinearMajorizationMonotone",
+  "reviewer_operation": "site-review-EiBxv8Qhd8bXVaEXnuyVMyr8qZvWj6MNSfVYM9JWBoI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six exact manuscript excerpts and Lean fragments cover both normalized POVMs, the full blockwise bistochastic hypothesis, the principal-root transformation, the ordering and prefix quantifiers, the centered comparison, and the trace-based norm. These are all the obligations of Appendix C.1, Conjecture 1. The existence of B becomes implication over all witnesses because the comparison is independent of B. The allowed dimension excludes an empty normalized tuple, and the finite index filter preserves both endpoints of the prefix range. Appendix C.2 is credited for the two-effect result, with the general disproof credited to the separately pinned TrureTuring theorem.",
+  "source_digest": "d76340950e55a201acc1a6d2142edcc63b3df9116ec71bf91a027c4c52482b3e",
+  "target_id": "proposition"
+}
